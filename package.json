@@ -1,0 +1,60 @@
+{
+  "name": "kboard",
+  "version": "0.1.0",
+  "description": "A local-first, offline Kanban board",
+  "desktopName": "KBoard.desktop",
+  "main": "dist-electron/main.js",
+  "author": "KBoard contributors",
+  "license": "Unlicense",
+  "type": "module",
+  "scripts": {
+    "start": "npm run dev",
+    "dev": "concurrently -k \"vite\" \"npm:dev:electron\"",
+    "dev:electron": "wait-on tcp:5173 && tsc -p electron/tsconfig.json && electron .",
+    "build": "tsc -b && vite build && tsc -p electron/tsconfig.json",
+    "package": "npm run build && electron-builder",
+    "package:linux": "npm run build && electron-builder --linux AppImage",
+    "package:win": "npm run build && electron-builder --win portable",
+    "typecheck": "tsc -b --pretty false",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "concurrently": "latest",
+    "electron": "latest",
+    "electron-builder": "latest",
+    "typescript": "latest",
+    "vite": "latest",
+    "wait-on": "latest"
+  },
+  "build": {
+    "appId": "io.kboard.app",
+    "productName": "KBoard",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": ["AppImage"],
+      "category": "Office",
+      "syncDesktopName": true,
+      "artifactName": "KBoard-${version}-${arch}.${ext}"
+    },
+    "win": {
+      "target": ["portable"],
+      "artifactName": "KBoard-${version}-${arch}-portable.${ext}"
+    }
+  }
+}
